@@ -1,0 +1,25 @@
+{
+  "name": "apick-dns-ip-count-audit",
+  "version": "1.0.0",
+  "description": "도메인 IP 이중화 점검 — 도메인이 가리키는 IP 가 하나뿐인지 확인해 이중화가 안 된 도메인을 표시합니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "dns-ip-count-audit": "bin/dns-ip-count-audit.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/dns-ip-count-audit.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "dns",
+    "ops"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

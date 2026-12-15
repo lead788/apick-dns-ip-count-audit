@@ -1,0 +1,55 @@
+{
+  "id": "apick-dns-ip-count-audit",
+  "bin": "dns-ip-count-audit",
+  "title": "도메인 IP 이중화 점검",
+  "description": "도메인이 가리키는 IP 가 하나뿐인지 확인해 이중화가 안 된 도메인을 표시합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "domain"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/nslookup",
+      "params": {
+        "domain": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "IP",
+      "path": [
+        "result"
+      ],
+      "fmt": "join:, "
+    },
+    {
+      "name": "IP 개수",
+      "path": [
+        "result"
+      ],
+      "fmt": "count"
+    }
+  ],
+  "flags": [
+    {
+      "label": "IP 1개(이중화 없음)",
+      "when": [
+        {
+          "col": "IP 개수",
+          "op": "le",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "flagged",
+      "title": "이중화 없음"
+    }
+  ]
+}
